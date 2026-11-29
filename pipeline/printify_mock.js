@@ -1,0 +1,7 @@
+window.allMock=async(slug,kind,names,pf)=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));await sl(1000);const ins=[...document.querySelectorAll('input[type=file]')];if(!ins.length) return 'no input';const dt=new DataTransfer();for(const n of names){const b=await fetch(`https://raw.githubusercontent.com/splewn/etsy-tasarimlar/7ef07e8/mockups/${slug}/${slug}-${kind}-${n}.jpg`).then(r=>r.blob());if(b.size<5000)return 'bad '+n;dt.items.add(new File([b],`${slug}-${kind}-${n}.jpg`,{type:'image/jpeg'}));}const inp=ins[ins.length-1];inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));
+for(let k=0;k<30;k++){await sl(1000);const c=[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Confirm'&&!b.disabled);if(c){await sl(1500);c.click();break;}}
+await sl(8000);
+const lab=c=>{let p=c,t='';for(let k=0;k<8&&!/(oz|×)/.test(t);k++){p=p.parentElement;t=p.innerText}return t.trim().replace(/\s+/g,' ')};
+const res=[];for(const [view,re] of pf){const t=[...document.querySelectorAll('[role=tab]')].find(e=>/Printify mockups/.test(e.innerText));t.click();await sl(1200);const img=document.querySelector(`img[alt="${view}"]`);if(img){img.click();await sl(1200);}const cs=[...document.querySelectorAll('input[type=checkbox]')].slice(1);const c=cs.find(c=>re.test(lab(c)));if(c&&!c.checked)c.click();await sl(500);res.push(view+':'+(c&&c.checked));}
+return res};
+'defined'
