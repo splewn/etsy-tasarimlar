@@ -6,7 +6,7 @@
 - Kenarlar: Printify tasarımı ön yüze yerleştiriyor, kanvas kenarları **beyaz**. Açıklama ve detay görseli bunu söylüyor ("clean white edges").
 
 ## Kargo (Etsy)
-- Profil: **"Free Shipping Canvas"** (ID 321177092221), Printify'dan bağımsız. Tüm bölgeler $0. Kanvaslar + yastıklar kullanıyor (son kontrol: 29 Kasım, 20 ilan).
+- Profil: **"Free Shipping Canvas"** (ID 321177092221), Printify'dan bağımsız. Tüm bölgeler $0. Kanvaslar + yastıklar kullanıyor (son kontrol: 29 Kasım akşam, 23 ilan).
 - Ücretsiz: ABD, Kanada, İngiltere, AB ülkeleri, Norveç/İsviçre/İzlanda/Lihtenştayn, Avustralya. Geri kalan kapalı.
 - Taşıyıcı: ABD için USPS Ground Advantage, uluslararası için USPS First Class Mail International ("Other" seçeneği Etsy'de 400 hatası veriyor).
 - Profil: **"Free Shipping Mug US"** (çıkış 28273, sadece ABD, USPS Ground Advantage, $0). Kupalar kullanıyor (5 ilan).
@@ -30,17 +30,21 @@
 - Mağaza para birimi **USD** (29 Kasım'da TRY'den değiştirildi). Ödemede ~%2,5 kur çevirme ücreti; kanvasta en kötü bölgede kâr yine ~%28.
 - Etsy kesinti varsayımı (Türkiye): %6,5 işlem + %6,5 ödeme + sabit ücret + ~%2,27 düzenleyici ücret, üzerine %20 KDV; $0.20 ilan ücreti.
 
-## Yastık ve kupa (29 Kasım 2026, "matching" set)
-- Yastık: Printify "Spun Polyester Square Pillow", sağlayıcı **MWW On Demand** (ID 10). Sadece 16" ($18.21) ve 18" ($20.38). Çift yüz baskı, fermuar + iç yastık dahil.
-  - Kargo: ABD $10.89/$12.09, AB $13.89, diğer $17.39. En kötü bölgede kâr ~%11-15 → düşük ama pozitif.
-- Kupa: Ceramic Mug 11oz/15oz (blueprint 478), sağlayıcı **Printful** (ID 410). 11oz $5.02, 15oz $6.57.
-  - Kargo: ABD $7.29/$9.39, Kanada $15.49, diğer $22.09 → **sadece ABD'ye** satılıyor.
-  - Baskı dosyası 1.94 oranında (15oz alanı), 11oz'da "Fill" ile üst/alt ~%5 kırpılıyor. Sanat iki panel halinde (sol ve sağ yan), ortası yumuşak renk geçişi.
-- Tasarımlar (kanvaslarla aynı, açıklamada "matching canvas" notu):
-  - Yastık: Textured Heart, Lovebirds, Penguins, Swans, Chickadees.
-  - Kupa: Coffee for Two, Book Heart, Penguins, Two Dogs, Cat Couple.
-- Fotoğraflar: kendi mockup'larımız (yastık 5, kupa 4; ilki ürün yakın çekim / iki kupa) + Printify'ın kendi görünümleri (yastık ön+yan, kupa sol+sağ).
-- Printify ↔ Etsy ID eşleşmesi: listings/printify-products-2026-11-29.json. Metinler: listings/products-2026-11-29.json.
+## Yastıklar (29 Kasım 2026 akşam güncel)
+- Ürün: Printify "Spun Polyester Square Pillow", sağlayıcı **MWW On Demand** (ID 10). Sadece 16" ($18.21) ve 18" ($20.38), satış $54.99 / $59.99. Çift yüz baskı.
+  - Kargo: ABD $10.89/$12.09, AB $13.89, diğer $17.39. En kötü bölgede kâr ~%11-15.
+- Yayında 8 yastık:
+  - Kanvasla eşleşen 5: Textured Heart, Lovebirds, Penguins, Swans, Chickadees.
+  - Elle boyanmış yeni 3: Rose & Peony Bouquet, Sleeping Fox, Eucalyptus & Lavender.
+- Pasif (kaldırıldı, silinmedi): Sage Checkerboard, Boho Sunset, Boho Stripes. Mağaza tarzına uymadığı için kaldırıldı.
+- Fotoğraflar: yeni gerçekçi yastık render'ı (pipeline/product_mockups.py): yastık koltuğa oturuyor, gölgeli, kabarık, köşeler hafif içe kıvrık. İlk fotoğraf koltukta yakın çekim. Sonra eşleşen kanvas sahnesi (varsa), koltuk, ölçü, detay ve Printify ön/yan görünümü geliyor.
+- Etsy araştırması (Listadum, 594 yastık ilanı): en çok favoriye eklenenler botanik, hayvan ve çiçek motifleri. Elle boyanmış görünüm ve sınırlı renk iyi çalışıyor. İsimli, fotoğraflı ve yazılı yastıklar zayıf kalıyor. Oda içi kapak fotoğrafı daha iyi.
+- Printify ↔ Etsy: listings/printify-products-2026-11-29.json (eski 5), yeni 3 için Etsy 4628222083 / 4628223553 / 4628235726.
+
+## Kupalar
+- Şimdilik yok: kullanıcı kupa işini erteledi, tüm kupa ilanları silindi (29 Kasım).
+- Hazır tasarımlar ileride kullanılabilir (repo designs/ ve products/): wildflower-meadow, winter-woodland-cardinals, rose-garden-lovebirds (yağlı boya, kesintisiz dönen manzara). Printful 11oz/15oz, sadece ABD; "Free Shipping Mug US" profili duruyor.
+- Ders: kupada kenarda yarım kalan motif veya ortası boş tasarım kötü görünüyor. Kesintisiz dönen manzara tasarımı kullanılmalı (make_wrap_from_art.py).
 
 ## İlan ayarları (her ilanda)
 - Who made it: I did · How: "an item that my shop alters" · Araçlar: Computerized tools + An AI generator.
@@ -53,11 +57,11 @@
 - Ana: Sevgililer Günü / aşk temalı kanvas + eşleşen yastık/kupa. Yan: kış temalı, tarihsiz kanvas.
 - Sonra: battaniye (Sherpa, MWW) – 50x60 çözünürlük düşük, şimdilik ertelendi.
 
-## Yayındaki ilanlar (29 Kasım 2026, 25 adet, hepsi aktif)
+## Yayındaki ilanlar (29 Kasım 2026 akşam, 23 aktif)
 - Kanvas 1. tur (12): Dog, Cat, Coffee, Textured Heart, Lovebirds, Wine, Book, Dancing Couple, Winter Birds, Vintage Winter Botanical, Snowy Cabin, Deer Birch.
 - Kanvas 2. tur (3): Swans Heart Misty Lake, Penguins Snowfall Love, Red Tulips Vintage Pitcher.
-- Yastık (5) ve kupa (5): yukarıdaki liste.
-- Kanvaslar: 8 fotoğraf + video, 13 etiket, ücretsiz kargo. Yastık/kupa: 7/6 fotoğraf, 13 etiket, ücretsiz kargo; video henüz yok.
+- Yastık (8): yukarıdaki liste. Kupa yok.
+- Kanvaslar: 8 fotoğraf + video, 13 etiket, ücretsiz kargo. Yastık: 6-7 fotoğraf, 13 etiket, ücretsiz kargo; video henüz yok.
 - Kaynaklar: GitHub splewn/etsy-tasarimlar (designs/, mockups/, products/, listings/, pipeline/).
 
 ## Yapılan kurulum
