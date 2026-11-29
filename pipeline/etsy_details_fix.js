@@ -8,7 +8,7 @@ const imgs=()=>[...document.querySelectorAll('[aria-roledescription=sortable] im
 const L=imgs(); const dist=[]; for(const i of L){const f=await fp(i.src); dist.push(f.reduce((s,v,j)=>s+Math.abs(v-ref[j]),0)/f.length);}
 const sorted=[...dist].sort((a,b)=>a-b); const idx=dist.indexOf(sorted[0]); res.dist=dist.map(x=>x.toFixed(0)).join(',');
 res.n0=L.length;
-if(!(sorted[0]<20 && sorted[1]-sorted[0]>7)){res.err='ambiguous'; return res;}
+if(!(sorted[0]<30 && sorted[1]-sorted[0]>12)){res.err='ambiguous'; return res;}
 L[idx].closest('button').click(); await sleep(1500);
 let d=[...document.querySelectorAll('[role=dialog]')].find(d=>d.offsetParent&&/Photo and video/.test(d.innerText));
 const bs=[...d.querySelectorAll('button')]; const ai=bs.findIndex(b=>b.innerText.trim()=='Alt text'); bs[ai+1].click(); await sleep(1500);
