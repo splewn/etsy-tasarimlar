@@ -24,7 +24,7 @@ AVAILABLE SIZES
 Please check the size guide photo to see how each size compares in a real room. The room photos show larger sizes for display.
 
 CANVAS DETAILS
-- Matte canvas, 1.25 in (3.2 cm) deep gallery wrap
+- Matte canvas, 1.25 in (3.2 cm) deep frame
 - Stretched on a solid pine frame with clean white edges
 - Hanging hardware included, ready to hang
 - Fade resistant inks
