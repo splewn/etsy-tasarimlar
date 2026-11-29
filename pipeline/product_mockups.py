@@ -6,37 +6,73 @@ import mockups as M
 
 S = M.OUT_W / 1536.0  # template -> output scale
 
+SOLO = os.environ.get("SOLO") == "1"
+
 def art_of(repo, slug):
     return Image.open(glob.glob(f"{repo}/designs/{slug}.*")[0]).convert("RGB")
 
-def pillow_face(sq, size, k=0.07, tilt=-3):
-    """Square art -> puffy pillow RGBA of given size."""
+def pillow_face(sq, size, k=0.07, tilt=-3, lean=0.10):
+    """Square art -> realistic stuffed pillow (RGBA): pinched corners, puffy
+    centre, soft light from upper left, piped seam, faint fabric creases and a
+    slight backward lean (top narrower)."""
     n = size
     src = np.asarray(sq.resize((n, n), Image.LANCZOS)).astype(np.float32)
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
-    u = xx / (n - 1) * 2 - 1; v = yy / (n - 1) * 2 - 1
-    su = u / (1 - k * (1 - v ** 2)); sv = v / (1 - k * (1 - u ** 2))
-    inside = (np.abs(su) <= 1) & (np.abs(sv) <= 1)
+    x = xx / (n - 1) * 2 - 1; y = yy / (n - 1) * 2 - 1
+    # lean: top edge narrower (perspective), compress vertically a touch
+    persp = 1 - lean * (1 - (y + 1) / 2)
+    x = x / persp
+    pin = 0.13  # sides bow inward at their middle
+    ex = 1 - pin * np.cos(np.pi * np.clip(y, -1, 1) / 2)
+    ey = 1 - pin * np.cos(np.pi * np.clip(x, -1, 1) / 2)
+    inside = (np.abs(x) <= ex) & (np.abs(y) <= ey)
+    u = np.clip(x / ex, -1, 1); v = np.clip(y / ey, -1, 1)
+    # puff: push texture outward from centre a bit
+    d = (1 - u ** 2) * (1 - v ** 2)
+    su = u * (1 - 0.06 * d); sv = v * (1 - 0.06 * d)
     sx = np.clip(((su + 1) / 2 * (n - 1)).round().astype(int), 0, n - 1)
     sy = np.clip(((sv + 1) / 2 * (n - 1)).round().astype(int), 0, n - 1)
     out = src[sy, sx]
-    # shading: darker toward edges, light from top-left
-    r = np.sqrt(su ** 2 + sv ** 2) / 1.41
-    shade = 1.0 - 0.28 * np.clip(r, 0, 1) ** 2.2 + 0.06 * (-(su + sv) / 2)
+    # height field + lighting
+    h = d ** 0.6
+    gy, gx = np.gradient(h)
+    gx *= n / 2; gy *= n / 2
+    light = -(gx * -0.55 + gy * -0.65)
+    shade = 0.70 + 0.34 * h + 0.16 * np.clip(light, -1.5, 1.5) / 1.5
+    # creases from corners toward the middle
+    for cx_, cy_ in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        ang = np.arctan2(v - cy_, u - cx_)
+        rr = np.sqrt((u - cx_) ** 2 + (v - cy_) ** 2)
+        crease = np.exp(-(rr / 0.55) ** 2) * (0.5 + 0.5 * np.cos(ang * 9))
+        shade -= 0.05 * crease
+    # piped seam near the outline
+    edge = np.minimum(ex - np.abs(x), ey - np.abs(y))
+    seam = np.exp(-((edge - 0.012) / 0.006) ** 2)
+    shade = shade - 0.07 * seam + 0.04 * np.exp(-((edge - 0.024) / 0.006) ** 2)
+    shade -= 0.16 * np.exp(-(edge / 0.07))  # rolled edge
+    rng = np.random.default_rng(3)
+    shade += rng.normal(0, 0.012, shade.shape)  # weave
     out = np.clip(out * shade[..., None], 0, 255)
     a = (inside * 255).astype(np.uint8)
     img = Image.fromarray(out.astype(np.uint8)).convert("RGBA")
-    img.putalpha(Image.fromarray(a).filter(ImageFilter.GaussianBlur(1.2)))
+    img.putalpha(Image.fromarray(a).filter(ImageFilter.GaussianBlur(1.0)))
     return img.rotate(tilt, resample=Image.BICUBIC, expand=True)
 
 def place(bg, obj, cx, bottom, shadow=True):
     x, y = int(cx - obj.width / 2), int(bottom - obj.height)
+    bg = bg.convert("RGB")
     if shadow:
+        al = obj.split()[3]
+        # soft cast shadow behind (onto backrest), offset right/down
         sh = Image.new("L", bg.size, 0)
-        a = obj.split()[3].point(lambda p: 150 if p > 10 else 0)
-        sh.paste(a, (x + 10, y + 16))
-        sh = sh.filter(ImageFilter.GaussianBlur(18))
-        bg = Image.composite(Image.new("RGB", bg.size, (40, 32, 26)), bg, sh)
+        sh.paste(al.point(lambda p: 110 if p > 10 else 0), (x + int(obj.width * 0.05), y + int(obj.height * 0.04)))
+        sh = sh.filter(ImageFilter.GaussianBlur(max(8, obj.width // 14)))
+        bg = Image.composite(Image.new("RGB", bg.size, (45, 36, 30)), bg, sh)
+        # tight contact shadow where the pillow sits on the seat
+        ct = Image.new("L", bg.size, 0); d = ImageDraw.Draw(ct)
+        d.ellipse((x + obj.width * 0.12, bottom - obj.height * 0.10, x + obj.width * 0.92, bottom - obj.height * 0.01), fill=130)
+        ct = ct.filter(ImageFilter.GaussianBlur(max(6, obj.width // 30)))
+        bg = Image.composite(Image.new("RGB", bg.size, (35, 28, 22)), bg, ct)
     bg.paste(obj, (x, y), obj)
     return bg
 
@@ -51,14 +87,15 @@ def pillow_set(repo, slug, off, outdir):
     # 1) matching set: canvas 18x24 on wall + two 18" pillows on sofa
     scene = M.canvas_on_wall(room, art, 18, 24, 800, 560, ppi, "center")
     P = int(185 * S)
-    scene = place(scene, pillow_face(sq, P, tilt=-5), 690 * S, 785 * S)
-    scene = place(scene, pillow_face(sq, P, tilt=4), 930 * S, 785 * S)
+    scene = place(scene, pillow_face(sq, P, tilt=-5), 690 * S, 805 * S)
+    scene = place(scene, pillow_face(sq, P, tilt=4), 930 * S, 805 * S)
     outs = []
-    p = f"{outdir}/{slug}-pillow-01-matching.jpg"; scene.save(p, quality=90); outs.append(p)
+    if not SOLO:
+        p = f"{outdir}/{slug}-pillow-01-matching.jpg"; scene.save(p, quality=90); outs.append(p)
     # 2) pillow-only sofa scene (hero)
     hero = room.convert("RGB").resize((M.OUT_W, M.OUT_H), Image.LANCZOS)
     big = pillow_face(sq, int(190 * S), tilt=-3)
-    hero = place(hero, big, 930 * S, 785 * S)
+    hero = place(hero, big, 930 * S, 805 * S)
     # zoom crop around pillow
     cx, cy = int(930 * S), int(700 * S); zw, zh = 1200, 800
     zoom = hero.crop((cx - zw // 2, cy - zh // 2, cx + zw // 2, cy + zh // 2)).resize((M.OUT_W, M.OUT_H), Image.LANCZOS)
@@ -81,7 +118,7 @@ def pillow_set(repo, slug, off, outdir):
     pf = pillow_face(sq, 1150, tilt=0, k=0.06); g.paste(pf, (160, (M.OUT_H - pf.height) // 2), pf)
     d.text((1500, 330), "Pillow details", font=M.font(72, True), fill=(50, 45, 40))
     y = 490
-    for t in ["Soft spun polyester cover", "Printed on both sides", "Concealed zipper", "Insert included", "Matching canvas available", "Free shipping"]:
+    for t in ["Soft spun polyester cover", "Printed on both sides", "Concealed zipper", "Insert included", ("Original pattern design" if SOLO else "Matching canvas available"), "Free shipping"]:
         d.ellipse((1500, y + 14, 1520, y + 34), fill=(176, 120, 90)); d.text((1550, y), t, font=M.font(44), fill=(70, 62, 55)); y += 105
     p = f"{outdir}/{slug}-pillow-05-details.jpg"; g.save(p, quality=90); outs.append(p)
     return outs
@@ -158,10 +195,17 @@ def mug_set(repo, slug, outdir):
     bg.paste(piece, (cxp, cyp))
     mug = mug_render(wrap, int(3.8 * ppi * 1.35), 0.81, "right")
     bg = place(bg, mug, (1080 - x0) * z, (702 - y0) * z)
-    p = f"{outdir}/{slug}-mug-02-matching.jpg"; bg.save(p, quality=90); outs.append(p)
+    if SOLO:
+        bg = room.crop((x0, y0, x1, y1)).resize((M.OUT_W, int((y1 - y0) * z)), Image.LANCZOS).crop((0, 0, M.OUT_W, M.OUT_H))
+        bg = place(bg, mug_render(wrap, int(3.8 * ppi * 1.35), 0.19, "left"), (760 - x0) * z, (702 - y0) * z)
+        bg = place(bg, mug, (1080 - x0) * z, (702 - y0) * z)
+        p = f"{outdir}/{slug}-mug-02-lifestyle.jpg"
+    else:
+        p = f"{outdir}/{slug}-mug-02-matching.jpg"
+    bg.save(p, quality=90); outs.append(p)
     # 3) both sides
     g = Image.new("RGB", (M.OUT_W, M.OUT_H), (246, 242, 236)); d = ImageDraw.Draw(g)
-    d.text((M.OUT_W // 2, 130), "Printed on both sides", font=M.font(70, True), fill=(50, 45, 40), anchor="mm")
+    d.text((M.OUT_W // 2, 130), "Full wrap-around print" if SOLO else "Printed on both sides", font=M.font(70, True), fill=(50, 45, 40), anchor="mm")
     g = place(g, mug_render(wrap, 700, 0.19, "left"), 700, 1330); g = place(g, mug_render(wrap, 700, 0.81, "right"), 1700, 1330)
     d = ImageDraw.Draw(g)
     d.text((700, 1430), "Left-handed view", font=M.font(38), fill=(110, 100, 90), anchor="mm")
@@ -175,7 +219,7 @@ def mug_set(repo, slug, outdir):
     d.text((1020, 1290), "15 oz", font=M.font(42, True), fill=(50, 45, 40), anchor="mm")
     d.text((1500, 330), "Mug details", font=M.font(72, True), fill=(50, 45, 40))
     y = 490
-    for t in ["Glossy white ceramic", "Printed on both sides", "Dishwasher safe", "Microwave safe", "Matching canvas available", "Free US shipping"]:
+    for t in ["Glossy white ceramic", ("Full wrap-around print" if SOLO else "Printed on both sides"), "Dishwasher safe", "Microwave safe", ("Original pattern design" if SOLO else "Matching canvas available"), "Free US shipping"]:
         d.ellipse((1500, y + 14, 1520, y + 34), fill=(176, 120, 90)); d.text((1550, y), t, font=M.font(44), fill=(70, 62, 55)); y += 105
     p = f"{outdir}/{slug}-mug-04-details.jpg"; g.save(p, quality=90); outs.append(p)
     return outs
