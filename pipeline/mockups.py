@@ -114,7 +114,7 @@ def details(art):
     lines = [
         "Matte canvas, 1.25 in (3.2 cm) deep",
         "Stretched on a solid pine frame",
-        "Image wraps around the edges",
+        "Clean white gallery edges",
         "Hanging hardware included",
         "Printed to order in the US or Europe",
         "Free shipping",

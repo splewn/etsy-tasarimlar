@@ -25,7 +25,7 @@ Please check the size guide photo to see how each size compares in a real room. 
 
 CANVAS DETAILS
 - Matte canvas, 1.25 in (3.2 cm) deep gallery wrap
-- Stretched on a solid pine frame, image wraps around the edges
+- Stretched on a solid pine frame with clean white edges
 - Hanging hardware included, ready to hang
 - Fade resistant inks
 
