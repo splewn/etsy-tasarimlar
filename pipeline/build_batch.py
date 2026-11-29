@@ -36,7 +36,6 @@ PRODUCTION AND SHIPPING
 - Printed in the US or Europe, close to you, for faster delivery
 
 PLEASE NOTE
-- This artwork was created with the help of AI tools and finished by our shop.
 - Colors may look slightly different depending on your screen.
 - Frame and room decor in the photos are not included.
 

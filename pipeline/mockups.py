@@ -124,7 +124,6 @@ def details(art):
         d.ellipse((1500, y + 14, 1520, y + 34), fill=(176, 120, 90))
         d.text((1550, y), t, font=font(44), fill=(70, 62, 55))
         y += 105
-    d.text((1500, y + 40), "Artwork created with AI assistance", font=font(34), fill=(130, 120, 110))
     return img
 
 
