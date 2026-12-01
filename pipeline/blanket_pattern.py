@@ -57,11 +57,18 @@ def crop_to_content(tile: Image.Image, pad_frac=0.012) -> Image.Image:
 
 
 def build(tile_path, out_path, repeat=2325, w=W, h=H):
+    canvas = make_pattern(tile_path, repeat, w, h)
+    canvas.save(out_path, "JPEG", quality=90, optimize=True, dpi=(150, 150))
+    return canvas
+
+
+def make_pattern(tile_path, repeat, w, h, sharpen=True):
     tile = Image.open(tile_path).convert("RGB")
     tile = crop_to_content(tile)
     tile, bg = soften_edges(tile)
     tile = tile.resize((repeat, repeat), Image.LANCZOS)
-    tile = tile.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    if sharpen:
+        tile = tile.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     canvas = Image.new("RGB", (w, h), bg)
     cols = w // repeat + 2
     rows = h // repeat + 3
@@ -70,7 +77,6 @@ def build(tile_path, out_path, repeat=2325, w=W, h=H):
         off = (repeat // 2) if c % 2 else 0
         for r in range(-1, rows):
             canvas.paste(tile, (x, r * repeat - off))
-    canvas.save(out_path, "JPEG", quality=90, optimize=True, dpi=(150, 150))
     return canvas
 
 
