@@ -31,6 +31,12 @@ SCENES = [
 def render(scene, size, frac, grow, tile):
     img = np.asarray(Image.open(f"{SC}/{scene}.png").convert("RGB").resize(size, Image.LANCZOS))
     m = BP.blanket_mask(img, do_grow=grow)
+    if scene == "bed":
+        # the drape hanging over the side needs the grow step; above it, grow leaks onto the pillows
+        mg = BP.blanket_mask(img, do_grow=True)
+        cut = int(0.56 * img.shape[0])
+        m = m.copy()
+        m[cut:] = np.maximum(m[cut:], mg[cut:])
     return BP.dress(img, m, tile, frac, bend=26.0 * size[0] / 1536)
 
 
