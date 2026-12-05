@@ -1,0 +1,67 @@
+{
+ "cat-window-snowfall": {
+  "slug": "cat-window-snowfall",
+  "id": "4633133501",
+  "title": "Orange Cat in Snowy Window Canvas Wall Art, Cozy Winter Village Oil Painting, Kitty Lover Gift, Christmas Decor",
+  "style": "Contemporary",
+  "rooms": [
+   "Living room",
+   "Bedroom",
+   "Office"
+  ]
+ },
+ "dog-fireplace-cozy": {
+  "slug": "dog-fireplace-cozy",
+  "id": "4633134653",
+  "title": "Golden Retriever by the Fireplace Canvas Wall Art, Cozy Cabin Christmas Oil Painting, Dog Lover Gift, Rustic Decor",
+  "style": "Lodge",
+  "rooms": [
+   "Living room",
+   "Bedroom"
+  ]
+ },
+ "northern-lights-cabin": {
+  "slug": "northern-lights-cabin",
+  "id": "4633141566",
+  "title": "Northern Lights Cabin Canvas Wall Art, Aurora Borealis Winter Night Oil Painting, Lodge Decor, Nature Lover Gift",
+  "style": "Lodge",
+  "rooms": [
+   "Living room",
+   "Bedroom",
+   "Office"
+  ]
+ },
+ "moose-misty-lake": {
+  "slug": "moose-misty-lake",
+  "id": "4633143134",
+  "title": "Moose at Misty Lake Canvas Wall Art, Wilderness Sunrise Oil Painting, Rustic Lodge Decor, Gift for Hunters and Him",
+  "style": "Lodge",
+  "rooms": [
+   "Living room",
+   "Office",
+   "Entryway"
+  ]
+ },
+ "santorini-blue-domes": {
+  "slug": "santorini-blue-domes",
+  "id": "4633139369",
+  "title": "Santorini Blue Domes Canvas Wall Art, Greek Island Sea View Oil Painting, Mediterranean Decor, Travel Lover Gift",
+  "style": "Contemporary",
+  "rooms": [
+   "Living room",
+   "Bedroom",
+   "Entryway"
+  ]
+ },
+ "sheep-spring-meadow": {
+  "slug": "sheep-spring-meadow",
+  "id": "4633139703",
+  "title": "Sheep and Lambs Canvas Wall Art, Spring Meadow Countryside Oil Painting, Farmhouse Decor, Gift for Farm Lovers",
+  "style": "Country & farmhouse",
+  "rooms": [
+   "Living room",
+   "Kitchen & dining",
+   "Entryway"
+  ]
+ }
+}
