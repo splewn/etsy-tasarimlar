@@ -1,0 +1,44 @@
+{
+ "canvas": {
+  "cardinal-snowy-fence": [
+   "4633865091",
+   "Country & farmhouse"
+  ],
+  "red-fox-snowy-meadow": [
+   "4633866475",
+   "Lodge"
+  ],
+  "ducks-misty-pond": [
+   "4633868849",
+   "Country & farmhouse"
+  ],
+  "rooster-farmhouse-sunrise": [
+   "4633869653",
+   "Country & farmhouse"
+  ]
+ },
+ "pillow": {
+  "bluebird-magnolia": "4633870329",
+  "owl-autumn-leaves": "4633877998",
+  "hummingbird-blossoms": "4633880650",
+  "duckling-wildflowers": "4633881878"
+ },
+ "blanket_ids": [
+  "4633878517",
+  "4633879315",
+  "4633887182",
+  "4633883007",
+  "4633890906",
+  "4633888171",
+  "4633895284",
+  "4633891731",
+  "4633893871",
+  "4633895715"
+ ],
+ "rooms": [
+  "Living room",
+  "Bedroom",
+  "Office"
+ ],
+ "note": "Etsy style options: Country & farmhouse, Lodge, Contemporary... (Farmhouse/Kitchen invalid)"
+}
