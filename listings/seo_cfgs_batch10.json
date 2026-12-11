@@ -1,0 +1,49 @@
+{
+ "canvas": {
+  "cardinal-pair-holly-branch": [
+   "4637757022",
+   "Country & farmhouse"
+  ],
+  "clydesdale-horses-snowy-farm": [
+   "4637757114",
+   "Country & farmhouse"
+  ],
+  "snowy-owl-winter-pine": [
+   "4637762505",
+   "Lodge"
+  ],
+  "blue-jay-winter-berries": [
+   "4637761630",
+   "Country & farmhouse"
+  ],
+  "bunny-snowy-garden-dusk": [
+   "4637762030",
+   "Country & farmhouse"
+  ],
+  "bear-cubs-mountain-stream": [
+   "4637765196",
+   "Lodge"
+  ]
+ },
+ "pillow": {
+  "blue-jay-pine-sprigs": "4637768655",
+  "snowy-owl-pine-branch": "4637768474",
+  "bunny-pair-roses-hearts": "4637768646",
+  "fox-cub-wildflowers": "4637768900",
+  "highland-cow-wildflowers": "4637771253",
+  "goldfinch-sunflowers": "4637770370"
+ },
+ "blanket": {
+  "blue-jays-winter-berries": "4637773949",
+  "snowy-owls-pine-branches": "4637774783",
+  "cardinals-roses-hearts": "4637775539",
+  "highland-cows-wildflowers": "4637777605",
+  "bunnies-roses-hearts": "4637777923",
+  "goldfinches-sunflowers": "4637778393"
+ },
+ "rooms": [
+  "Living room",
+  "Bedroom",
+  "Office"
+ ]
+}
