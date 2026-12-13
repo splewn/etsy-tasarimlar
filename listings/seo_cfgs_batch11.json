@@ -1,0 +1,49 @@
+{
+ "canvas": {
+  "cardinal-dogwood-blossoms": [
+   "4638992105",
+   "Country & farmhouse"
+  ],
+  "bluebirds-cherry-blossoms": [
+   "4638993429",
+   "Country & farmhouse"
+  ],
+  "horses-nuzzling-winter-sunset": [
+   "4638994601",
+   "Country & farmhouse"
+  ],
+  "foxes-pair-snowy-forest": [
+   "4638990502",
+   "Lodge"
+  ],
+  "deer-family-spring-forest": [
+   "4638995881",
+   "Lodge"
+  ],
+  "robin-nest-spring-blossoms": [
+   "4638996581",
+   "Country & farmhouse"
+  ]
+ },
+ "pillow": {
+  "cardinal-dogwood-branch": "4638997273",
+  "lamb-spring-tulips": "4638992986",
+  "dachshund-hearts-roses": "4638998721",
+  "barn-owl-spring-blossoms": "4638999487",
+  "tabby-cat-tulips": "4638995706",
+  "goat-kid-wildflowers": "4639001951"
+ },
+ "blanket": {
+  "cardinals-dogwood-blossoms": "4638997324",
+  "frogs-lily-pads": "4639002913",
+  "golden-retrievers-tulips": "4639005103",
+  "horses-cherry-blossoms": "4639005193",
+  "lambs-spring-flowers": "4639000358",
+  "cats-tulips-spring": "4639001172"
+ },
+ "rooms": [
+  "Living room",
+  "Bedroom",
+  "Office"
+ ]
+}
