@@ -2,7 +2,7 @@ import re
 import json, glob, base64, io, os
 from PIL import Image
 parts = {}
-for f in glob.glob('/tmp/claude-tool-results/*/mcp-remote-devices-Claude_Browser__javascript_tool-*.txt'):
+for f in glob.glob('/tmp/claude-tool-results/*/*'):
     try: d = json.load(open(f))
     except Exception: continue
     for x in d:
