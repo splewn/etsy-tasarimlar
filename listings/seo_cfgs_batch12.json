@@ -1,0 +1,49 @@
+{
+ "canvas": {
+  "cardinal-pair-magnolia": [
+   "4639559852",
+   "Country & farmhouse"
+  ],
+  "bluebird-birdhouse-spring": [
+   "4639567903",
+   "Country & farmhouse"
+  ],
+  "appaloosa-lupine-meadow": [
+   "4639570085",
+   "Country & farmhouse"
+  ],
+  "elk-misty-mountain-meadow": [
+   "4639570653",
+   "Lodge"
+  ],
+  "lilacs-mason-jar-still-life": [
+   "4639571229",
+   "Country & farmhouse"
+  ],
+  "loon-misty-lake-sunrise": [
+   "4639572229",
+   "Lodge"
+  ]
+ },
+ "pillow": {
+  "frog-strawberry-patch": "4639565994",
+  "border-collie-wildflowers": "4639567772",
+  "cardinal-heart-wreath": "4639570840",
+  "beagle-puppy-daisies": "4639570926",
+  "red-panda-cherry-blossoms": "4639572494",
+  "hen-teacup-roses": "4639580173"
+ },
+ "blanket": {
+  "beagles-daisies": "4639580561",
+  "frogs-strawberries": "4639581759",
+  "cardinals-magnolia": "4639582849",
+  "horses-lupines": "4639584005",
+  "border-collies-wildflowers": "4639585181",
+  "red-pandas-cherry-blossoms": "4639579826"
+ },
+ "rooms": [
+  "Living room",
+  "Bedroom",
+  "Office"
+ ]
+}
