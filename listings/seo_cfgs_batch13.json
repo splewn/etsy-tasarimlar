@@ -1,0 +1,49 @@
+{
+ "canvas": {
+  "cardinal-redbud-spring": [
+   "4641149091",
+   "Country & farmhouse"
+  ],
+  "horses-bluebonnet-field": [
+   "4641144698",
+   "Country & farmhouse"
+  ],
+  "carolina-wren-apple-blossoms": [
+   "4641144850",
+   "Country & farmhouse"
+  ],
+  "trout-mountain-stream": [
+   "4641144998",
+   "Lodge"
+  ],
+  "pink-peonies-white-pitcher": [
+   "4641145160",
+   "Country & farmhouse"
+  ],
+  "bald-eagle-misty-lake": [
+   "4641145302",
+   "Lodge"
+  ]
+ },
+ "pillow": {
+  "cardinal-redbud-branch": "4641155895",
+  "yellow-lab-puppy-tulips": "4641156979",
+  "piglet-daisies-farm": "4641159329",
+  "koala-eucalyptus-blossoms": "4641148834",
+  "calico-cat-peonies": "4641160591",
+  "goose-tulips-farmhouse": "4641161601"
+ },
+ "blanket": {
+  "cardinals-redbud": "4641153298",
+  "yellow-labs-tulips": "4641165461",
+  "piglets-daisies": "4641155512",
+  "koalas-eucalyptus": "4641156302",
+  "calico-cats-peonies": "4641157608",
+  "horses-bluebonnets": "4641158788"
+ },
+ "rooms": [
+  "Living room",
+  "Bedroom",
+  "Office"
+ ]
+}
