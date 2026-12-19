@@ -1,0 +1,24 @@
+# batch16 state (20 Dec 2026)
+Commits: 2fe54e7 copy, 42a1acc designs, b9da8ca helpers (C=42a1acc).
+Printify copies (source: Black Bear canvas, Chestnut Horse pillow, Horse Poppies blanket):
+canvas:
+- cardinal-pair-apple-blossoms 6b26f93109e726b53b0a3f27
+- dapple-gray-horse-bluebell-woods 6b26f9361678c1a4a60b52bd
+- hydrangeas-galvanized-bucket 6b26f93c2cb0c3a9490eb75e
+- old-mill-spring-stream 6b26f941cfbddc76f307450d
+- canoe-mountain-lake-dawn 6b26f94646d45b2e7c0d7c92 (Lodge)
+- wild-turkey-spring-woods 6b26f94b6899a61cf10588b2 (Lodge)
+pillow:
+- cardinal-apple-blossoms 6b26f900cf25d500680f0bce
+- cavalier-spaniel-roses 6b26f90510815bf4470457e9
+- sheep-lavender-field 6b26f90a54623202bc0879da
+- ginger-cat-marigolds 6b26f90f54623202bc0879df
+- dapple-gray-horse-bluebells 6b26f91454623202bc0879e2
+- fawn-wildflowers 6b26f9190eae3a9929090d70
+blanket:
+- cardinals-apple-blossoms 6b26f8d609e726b53b0a3ef0
+- cavaliers-roses 6b26f8dba08e50ca0b04300b
+- sheep-lavender 6b26f8e0cf25d500680f0bb9
+- ginger-cats-marigolds 6b26f8e5a7e677495c0405fd
+- gray-horses-bluebells 6b26f8ea0eae3a9929090d55
+- fawns-wildflowers 6b26f8ef5a993c3515005bf5
