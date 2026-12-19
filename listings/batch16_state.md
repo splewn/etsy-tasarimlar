@@ -22,3 +22,9 @@ blanket:
 - ginger-cats-marigolds 6b26f8e5a7e677495c0405fd
 - gray-horses-bluebells 6b26f8ea0eae3a9929090d55
 - fawns-wildflowers 6b26f8ef5a993c3515005bf5
+
+## 20 Dec ~01:2x — bilgisayar bağlantısı koptu
+Printify yayınlandı (S3 OK): 6 kanvas, 6 yastık, battaniye cardinals/cavaliers/sheep/ginger-cats.
+gray-horses-bluebells: S1+S2 bitti, S3 (?r=2) gönderildi ama cevap gelmedi -> Printify'da Published mı kontrol et; değilse ?r=2 S3 tekrar.
+fawns-wildflowers: hiç başlanmadı (S1'den başla).
+Sonra: Etsy ID'leri, CFG5 (Lodge: canoe, turkey), RUN5 x18, doğrulama (kargo 275/0/0/0 beklenir).
