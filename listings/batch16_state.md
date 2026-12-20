@@ -28,3 +28,11 @@ Printify yayınlandı (S3 OK): 6 kanvas, 6 yastık, battaniye cardinals/cavalier
 gray-horses-bluebells: S1+S2 bitti, S3 (?r=2) gönderildi ama cevap gelmedi -> Printify'da Published mı kontrol et; değilse ?r=2 S3 tekrar.
 fawns-wildflowers: hiç başlanmadı (S1'den başla).
 Sonra: Etsy ID'leri, CFG5 (Lodge: canoe, turkey), RUN5 x18, doğrulama (kargo 275/0/0/0 beklenir).
+
+## 20 Dec 15:5x — BİTTİ
+Printify 18/18 Published (gray-horses S3 ?r=3 ile tamamlandı, fawns baştan yapıldı).
+Etsy IDs:
+- Canvas: 4644383694 cardinal-pair-apple-blossoms, 4644384882 dapple-gray-horse-bluebell-woods, 4644392589 hydrangeas-galvanized-bucket, 4644393627 old-mill-spring-stream, 4644395743 canoe-mountain-lake-dawn (Lodge), 4644396137 wild-turkey-spring-woods (Lodge)
+- Pillow: 4644390302 cardinal, 4644391226 cavalier, 4644398713 sheep, 4644399585 ginger cat, 4644394142 gray horse, 4644401459 fawn
+- Blanket: 4644403535 cardinals, 4644397608 cavaliers, 4644404615 sheep, 4644398896 ginger cats, 4644727773 gray horses, 4644720258 fawns
+RUN5 18/18 saved. Photos 8/7, prices 56.99/61.99/46.99. Shipping 275/0/0/0.
