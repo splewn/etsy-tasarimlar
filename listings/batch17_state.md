@@ -22,3 +22,9 @@ blanket:
 - gray-tabby-cats-pansies 6b2a3f580e278011380192bb
 - chipmunks-strawberries 6b2a3f5d07cff670c00220d1
 - pugs-sunflowers 6b2a3f62be5576510c0cd12c
+
+## Etsy (22 Dec) — DONE, SEO saved, verified
+Canvas: cardinal 4646097065, friesian 4646098219, sweet-peas 4646098539, country-lane 4646090480, pheasant 4646099969 (Lodge), mountain-cabin 4646092032 (Lodge)
+Pillow: cardinal 4646101379, friesian 4646102061, westie 4646102785, gray-tabby 4646095204, chipmunk 4646104869, pug 4646096468
+Blanket: cardinals 4646097184, friesian 4646098064, westies 4646098904, gray-tabby 4646108297, chipmunks 4646109197, pugs 4646101806
+Photos 8/7, prices 56.99/61.99/46.99. Shipping 293/0/0/0.
