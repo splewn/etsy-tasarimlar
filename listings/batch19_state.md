@@ -21,3 +21,10 @@ blanket maine-coon-cats-lavender 6b2d99a7c86f70d4720ddd07
 blanket field-mice-wild-roses 6b2d99acdf4362660c0f1189
 blanket barn-swallows-morning-glories 6b2d99b12cfeebd81a0062c4
 ## Progress
+All 18 published on Printify (S3 ok). Commits: ca48362 designs (C), 4179ec0 helpers+state.
+
+## Etsy (25 Dec) — DONE, SEO saved, verified
+Canvas: cardinal-pussy-willow 4648018236, buckskin 4648018804, lily-of-the-valley 4648019438, white-farmhouse 4648028147, black-lab 4648028737 (Lodge), bighorn 4648029791 (Lodge)
+Pillow: cardinal 4648030701, buckskin 4648022760, bernese 4648023436, maine-coon 4648032289, field-mouse 4648024874, barn-swallow 4648033639
+Blanket: cardinals 4648034463, buckskins 4648035811, berners 4648028060, maine-coons 4648028310, field-mice 4648037015, barn-swallows 4648037749
+Photos 8/7, prices 56.99/61.99/46.99. Shipping 329/0/0/0.
