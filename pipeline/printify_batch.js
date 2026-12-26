@@ -6,7 +6,7 @@
 //   3. /app/product-details/<id>  (full load again) -> VERM(sigKey) then RUN2(slug, kind) (fills title/desc/tags, GPSR on pillows, checks prices, publishes)
 // Change C to the batch commit and listings/batchN.json, pipeline/batchN-mockup-sigs.json for a new batch.
 
-const C='7730dfb';const RAW='https://raw.githubusercontent.com/splewn/etsy-tasarimlar/'+C+'/';
+const C='0b49df0';const RAW='https://raw.githubusercontent.com/splewn/etsy-tasarimlar/'+C+'/';
 window.sl=ms=>new Promise(r=>setTimeout(r,ms));
 window.LOADD=async()=>{if(!window.B10)window.B10=await fetch(RAW+'listings/batch21.json').then(r=>r.json());if(!window.SIGS)window.SIGS=await fetch(RAW+'pipeline/batch21-mockup-sigs.json').then(r=>r.json());if(!window.__TREE)window.__TREE=(await (await fetch('https://api.github.com/repos/splewn/etsy-tasarimlar/git/trees/'+C+'?recursive=1')).json()).tree;};
 window.SIG=async(url,cols,rows)=>{const b=await fetch(url).then(r=>r.blob());const bm=await createImageBitmap(b);const c=new OffscreenCanvas(cols*10,rows*10);const x=c.getContext('2d');x.drawImage(bm,0,0,cols*10,rows*10);const d=x.getImageData(0,0,cols*10,rows*10).data;const out=[];for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){let s=0;for(let y=0;y<10;y++)for(let z=0;z<10;z++){const i=((r*10+y)*cols*10+q*10+z)*4;s+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]}out.push(s/100)}return out};
